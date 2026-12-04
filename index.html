@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#02060f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>JX</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="bg"></canvas>
+<canvas id="bot"></canvas>
+<canvas id="hands"></canvas>
+
+<section id="start" class="screen">
+  <div class="logo"><i></i><i></i><i></i><b>JX</b></div>
+  <p>YOUR WORLD. YOUR COMMAND.</p>
+  <button id="initBtn" class="big">TAP TO INITIALIZE</button>
+</section>
+
+<section id="boot" class="screen hide">
+  <div class="logo spin"><i></i><i></i><i></i><b>JX</b></div>
+  <div class="bar"><span id="bootBar"></span></div>
+  <pre id="bootLog"></pre>
+</section>
+
+<section id="perm" class="screen hide">
+  <h2>SENSOR AUTHORIZATION</h2>
+  <p>Camera frames are processed on this phone. Voice recognition uses your browser's speech service.</p>
+  <button id="permBtn" class="big">ENABLE CAMERA + MIC</button>
+  <button id="skipBtn">CONTINUE WITH TOUCH ONLY</button>
+</section>
+
+<main id="hud" class="hide">
+  <header>
+    <div><b>JX</b><small id="date"></small></div>
+    <div id="time"></div>
+    <button id="fsBtn" aria-label="Full screen">⛶</button>
+  </header>
+  <div id="chips">
+    <span id="cCam">CAM</span><span id="cMic">MIC</span><span id="cHand">HAND</span><span id="cNet">NET</span>
+  </div>
+  <div id="gesture">NO HAND</div>
+  <div id="core"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><button id="coreBtn">JX</button></div>
+  <section id="panel" class="hide">
+    <div class="ph"><button id="prevBtn">‹</button><h3 id="title"></h3><button id="nextBtn">›</button><button id="closeBtn">✕</button></div>
+    <div id="body"></div>
+  </section>
+  <section id="menu" class="hide"><div id="grid"></div></section>
+  <aside id="wingL"><button data-m="dash">⬢<small>DASHBOARD</small></button><button data-m="diag">⚙<small>SYSTEM</small></button><button data-m="weather">☁<small>WEATHER</small></button><button data-m="calc">∑<small>CALC</small></button><button data-m="music">♫<small>MUSIC</small></button><button data-m="hand">✋<small>TRACKING</small></button></aside>
+  <aside id="wingR"><h4>LIVE TELEMETRY</h4><div id="tele"></div><canvas id="spark" width="200" height="40"></canvas></aside>
+  <div id="log"></div>
+  <nav>
+    <button id="micBtn">🎙<small>VOICE</small></button>
+    <button id="camBtn">◉<small>CAMERA</small></button>
+    <button id="menuBtn">⬡<small>CONTROL</small></button>
+    <button id="botBtn">◈<small>ASSISTANT</small></button>
+  </nav>
+</main>
+<section id="rotate" class="screen hide"><div class="phone"></div><h2>ROTATE YOUR PHONE</h2><p>JX is tuned for landscape. Turn on auto-rotate if the screen stays upright.</p><button id="portraitBtn">USE PORTRAIT ANYWAY</button></section>
+<div class="frame"><i></i><i></i><i></i><i></i></div>
+<div id="cursor" class="hide"></div>
+<div id="toast"></div>
+<div id="flash"></div>
+<script src="robot.js"></script>
+<script src="vision.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
